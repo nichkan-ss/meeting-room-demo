@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="th">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>
+        {% block title %}ระบบจองห้องประชุมมหาวิทยาลัย{% endblock %}
+    </title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- ฟอนต์ภาษาไทย -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-mark">
+                ม
+            </div>
+
+            <div>
+                <strong>ระบบจองห้องประชุม</strong>
+                <span>มหาวิทยาลัย</span>
+            </div>
+
+        </div>
+
+
+        <!-- เมนูหลัก -->
+        <nav class="nav">
+
+            <a
+                class="{{ 'active' if request.endpoint == 'dashboard' else '' }}"
+                href="{{ url_for('dashboard') }}"
+            >
+                <span>⌂</span>
+                <span>หน้าหลัก</span>
+            </a>
+
+
+            <a
+                class="{{ 'active' if request.endpoint == 'rooms' else '' }}"
+                href="{{ url_for('rooms') }}"
+            >
+                <span>▦</span>
+                <span>ห้องประชุม</span>
+            </a>
+
+
+            <a
+                class="{{ 'active' if request.endpoint == 'reservations' else '' }}"
+                href="{{ url_for('reservations') }}"
+            >
+                <span>✓</span>
+                <span>รายการจองของฉัน</span>
+            </a>
+
+
+            <a
+                class="{{ 'active' if request.endpoint == 'admin' else '' }}"
+                href="{{ url_for('admin') }}"
+            >
+                <span>⚙</span>
+                <span>ผู้ดูแลระบบ</span>
+            </a>
+
+        </nav>
+
+
+        <!-- ข้อมูลผู้ใช้งาน -->
+        <div class="sidebar-footer">
+
+            <div class="profile-mini">
+
+                <div class="avatar">
+                    NK
+                </div>
+
+                <div>
+                    <strong>ผู้ใช้งานตัวอย่าง</strong>
+                    <span>บุคลากร</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+    <main class="main">
+
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <button
+                class="mobile-menu"
+                onclick="toggleSidebar()"
+                aria-label="เปิดเมนู"
+            >
+                ☰
+            </button>
+
+
+            <div class="breadcrumb">
+
+                ระบบจองห้องประชุม
+                /
+                <strong>
+                    {% block breadcrumb %}
+                        หน้าหลัก
+                    {% endblock %}
+                </strong>
+
+            </div>
+
+
+            <div class="topbar-actions">
+
+                {% if today is defined %}
+                    <span class="date-chip">
+                        📅 {{ today }}
+                    </span>
+                {% endif %}
+
+
+                <div class="avatar">
+                    NK
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =========================
+             PAGE CONTENT
+        ========================== -->
+        <section class="content">
+
+
+            <!-- Flash Message -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+
+                {% if messages %}
+
+                    {% for category, message in messages %}
+
+                        <div class="flash {{ category }}">
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                {% endif %}
+
+            {% endwith %}
+
+
+            {% block content %}
+
+            {% endblock %}
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script
+    src="{{ url_for('static', filename='js/app.js') }}">
+</script>
+
+</body>
+
+</html>

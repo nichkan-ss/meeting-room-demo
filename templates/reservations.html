@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Reservations · MeetingHub{% endblock %}
+{% block breadcrumb %}My Reservations{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div><span class="eyebrow">RESERVATIONS</span><h1>Reservations</h1><p>View and manage reservations in the system.</p></div>
+</div>
+
+<div class="table-card">
+<table>
+<thead><tr><th>Room</th><th>Date</th><th>Time</th><th>Purpose</th><th>Booked by</th><th>Status</th><th></th></tr></thead>
+<tbody>
+{% for item in reservations %}
+<tr>
+    <td><strong>{{ item.room_name }}</strong><small>{{ item.location }}</small></td>
+    <td>{{ item.booking_date }}</td>
+    <td>{{ item.start_time }}–{{ item.end_time }}</td>
+    <td>{{ item.purpose }}</td>
+    <td>{{ item.user_name }}</td>
+    <td><span class="status {{ 'available' if item.status == 'Confirmed' else 'cancelled' }}">{{ item.status }}</span></td>
+    <td>
+        {% if item.status == 'Confirmed' %}
+        <form method="post" action="{{ url_for('cancel_reservation', reservation_id=item.id) }}">
+            <button class="icon-btn" title="Cancel reservation" onclick="return confirm('Cancel this reservation?')">×</button>
+        </form>
+        {% endif %}
+    </td>
+</tr>
+{% else %}
+<tr><td colspan="7" class="empty">No reservations yet.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock %}

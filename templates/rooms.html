@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Meeting Rooms · MeetingHub{% endblock %}
+{% block breadcrumb %}Meeting Rooms{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div><span class="eyebrow">ROOMS</span><h1>Meeting rooms</h1><p>Find and reserve the right space for your meeting.</p></div>
+</div>
+
+<div class="toolbar">
+    <div class="search-box">⌕ <input id="roomSearch" type="search" placeholder="Search rooms..."></div>
+    <select id="capacityFilter"><option value="">All capacities</option><option value="6">Up to 6</option><option value="10">Up to 10</option><option value="20">Up to 20</option></select>
+</div>
+
+<div class="room-grid" id="roomGrid">
+{% for room in rooms %}
+<article class="room-card searchable-room" data-name="{{ room.name|lower }}" data-capacity="{{ room.capacity }}">
+    <div class="room-visual"><span>MEETING</span><strong>{{ "%02d"|format(loop.index) }}</strong></div>
+    <div class="room-body">
+        <div class="room-title"><h3>{{ room.name }}</h3><span class="status available">Available</span></div>
+        <p class="muted">📍 {{ room.location }}</p>
+        <div class="room-meta"><span>👥 {{ room.capacity }} people</span></div>
+        <p class="equipment">{{ room.equipment }}</p>
+        <a class="btn primary full" href="{{ url_for('booking', room_id=room.id) }}">Book this room</a>
+    </div>
+</article>
+{% endfor %}
+</div>
+{% endblock %}

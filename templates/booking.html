@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Book {{ room.name }} · MeetingHub{% endblock %}
+{% block breadcrumb %}Book a room{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div><span class="eyebrow">RESERVATION</span><h1>Book {{ room.name }}</h1><p>{{ room.location }} · Up to {{ room.capacity }} people</p></div>
+    <a class="btn ghost" href="{{ url_for('rooms') }}">← Back to rooms</a>
+</div>
+
+<div class="form-layout">
+    <div class="form-card">
+        <form method="post" id="bookingForm">
+            <div class="form-section">
+                <h2>Booking details</h2>
+                <div class="form-grid">
+                    <label>Full name<input name="user_name" required value="Demo User" placeholder="Your name"></label>
+                    <label>Email<input type="email" name="user_email" required value="user@example.com" placeholder="you@example.com"></label>
+                    <label>Date<input id="bookingDate" type="date" name="booking_date" required></label>
+                    <label>Start time<input type="time" name="start_time" required></label>
+                    <label>End time<input type="time" name="end_time" required></label>
+                    <label class="full-span">Purpose<textarea name="purpose" required rows="4" placeholder="What is this meeting about?"></textarea></label>
+                </div>
+            </div>
+            <div class="form-actions">
+                <a class="btn ghost" href="{{ url_for('rooms') }}">Cancel</a>
+                <button class="btn primary" type="submit">Confirm reservation</button>
+            </div>
+        </form>
+    </div>
+
+    <aside class="summary-card">
+        <span class="eyebrow">ROOM SUMMARY</span>
+        <div class="summary-icon">▦</div>
+        <h2>{{ room.name }}</h2>
+        <p>{{ room.location }}</p>
+        <div class="summary-list">
+            <div><span>Capacity</span><strong>{{ room.capacity }} people</strong></div>
+            <div><span>Equipment</span><strong>{{ room.equipment }}</strong></div>
+        </div>
+        <div class="info-note">💡 Reservations cannot overlap for the same room and time.</div>
+    </aside>
+</div>
+{% endblock %}

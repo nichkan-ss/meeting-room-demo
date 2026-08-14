@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Admin · MeetingHub{% endblock %}
+{% block breadcrumb %}Admin{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div><span class="eyebrow">ADMIN</span><h1>System overview</h1><p>Monitor room and reservation activity.</p></div>
+</div>
+
+<div class="stats-grid four">
+    <div class="stat-card"><div class="stat-icon blue">▦</div><div><span>Total rooms</span><strong>{{ total_rooms }}</strong></div></div>
+    <div class="stat-card"><div class="stat-icon purple">◷</div><div><span>Total reservations</span><strong>{{ total_reservations }}</strong></div></div>
+    <div class="stat-card"><div class="stat-icon green">✓</div><div><span>Confirmed</span><strong>{{ confirmed }}</strong></div></div>
+    <div class="stat-card"><div class="stat-icon red">×</div><div><span>Cancelled</span><strong>{{ cancelled }}</strong></div></div>
+</div>
+
+<div class="section-header"><div><h2>All reservations</h2><p>Administrative view of booking records.</p></div></div>
+<div class="table-card">
+<table>
+<thead><tr><th>Room</th><th>User</th><th>Date</th><th>Time</th><th>Purpose</th><th>Status</th></tr></thead>
+<tbody>
+{% for item in reservations %}
+<tr>
+<td><strong>{{ item.room_name }}</strong></td><td>{{ item.user_name }}</td><td>{{ item.booking_date }}</td>
+<td>{{ item.start_time }}–{{ item.end_time }}</td><td>{{ item.purpose }}</td>
+<td><span class="status {{ 'available' if item.status == 'Confirmed' else 'cancelled' }}">{{ item.status }}</span></td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock %}
